@@ -1,2 +1,0 @@
-# Karthick
-SMT Droppage tool
