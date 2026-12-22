@@ -1,0 +1,5 @@
+(function(){var shown=0;
+function box(m,fatal){if(shown)return;shown=1;var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;z-index:99999;padding:20px;font:15px/1.5 Arial,sans-serif;'+(fatal?'top:0;bottom:0;background:#fff;color:#111;':'bottom:0;background:#7f1d1d;color:#fff;cursor:pointer;');d.innerHTML=m;if(!fatal)d.onclick=function(){d.parentNode.removeChild(d)};(document.body||document.documentElement).appendChild(d)}
+var ok=window.Promise&&window.DOMParser&&window.Blob&&document.documentElement.classList&&window.Element&&Element.prototype.closest;
+if(!ok){box('<h2>This browser is not supported</h2><p>Please open this file with <b>Google Chrome</b> or <b>Microsoft Edge</b> (latest version). Right-click the file, choose <b>Open with</b>, then pick Chrome or Edge. Internet Explorer will not work.</p>',true);return}
+window.addEventListener('error',function(e){if(e&&e.message)box('Page error: '+e.message+' (line '+e.lineno+'). Please send a screenshot of this message. Tap to close.',false)})})();
